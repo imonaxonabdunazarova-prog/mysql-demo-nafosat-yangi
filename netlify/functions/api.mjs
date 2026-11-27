@@ -31,11 +31,7 @@ try {
 conn = await getConnection();
 
 await conn.execute(
-CREATE TABLE IF NOT EXISTS ismlar (
-id INT AUTO_INCREMENT PRIMARY KEY,
-ism VARCHAR(100) NOT NULL,
-created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-)
+'CREATE TABLE IF NOT EXISTS ismlar (id INT AUTO_INCREMENT PRIMARY KEY, ism VARCHAR(100) NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)'
 );
 
 if (event.httpMethod === 'POST') {
@@ -46,7 +42,7 @@ if (!ism) {
 return {
 statusCode: 400,
 headers: corsHeaders,
-body: JSON.stringify({ error: 'Ism bo‘sh bo‘lmasligi kerak' }),
+body: JSON.stringify({ error: 'Ism bosh bolmasligi kerak' }),
 };
 }
 
